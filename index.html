@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<title>DesignLAB — Приватна студія ремонту квартир, Київ</title>
+<meta name="description" content="DesignLAB — ремонт квартир під ключ у Києві з авторським дизайн-проєктом. Власна бригада, фіксована ціна в договорі, без посередників.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#F7F1E6;
+  --paper-2:#EFE5D2;
+  --paper-3:#E8DBC4;
+  --ink:#241B13;
+  --ink-soft:#54473A;
+  --stone:#948877;
+  --line:rgba(36,27,19,0.13);
+  --line-strong:rgba(36,27,19,0.25);
+  --accent:#AD5A32;
+  --accent-light:#D68753;
+  --accent-dark:#7C3E1F;
+  --wood:#6E4B34;
+  --wood-light:#8F6A4B;
+  --dark:#1B140E;
+  --dark-2:#241B12;
+  --dark-line:rgba(247,241,230,0.14);
+  --dark-line-strong:rgba(247,241,230,0.26);
+  --paper-on-dark:#F7F1E6;
+  --stone-on-dark:#A69884;
+  --shadow-soft:0 30px 70px -30px rgba(36,27,19,0.3);
+  --shadow-strong:0 40px 90px -20px rgba(0,0,0,0.48);
+  --ease:cubic-bezier(.19,1,.22,1);
+  --ease-soft:cubic-bezier(.33,1,.68,1);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Work Sans',sans-serif;font-weight:400;
+  font-size:18px;line-height:1.7;overflow-x:hidden;width:100%;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:400;margin:0;line-height:1.03;letter-spacing:-0.01em;font-optical-sizing:auto;}
+em,.serif-em{font-family:'Fraunces',serif;font-style:italic;font-weight:400;}
+p{margin:0;}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;width:100%;}
+section{position:relative;width:100%;}
+img.grade{filter:sepia(0.05) saturate(1.08) contrast(1.03) brightness(0.99);}
+
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);display:inline-flex;align-items:center;gap:12px;font-weight:500;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);display:inline-block;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) .15s;}
+[data-reveal].visible .eyebrow::before,[data-reveal-scale].visible .eyebrow::before{transform:scaleX(1);}
+.eyebrow.on-dark{color:#D6BB9E;}
+.eyebrow.on-dark::before{background:#D6BB9E;}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  padding:19px 36px;border-radius:1px;
+  font-family:'IBM Plex Mono',monospace;font-size:13.5px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;
+  border:1px solid transparent;position:relative;overflow:hidden;
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease), color .45s var(--ease), letter-spacing .5s var(--ease);
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);letter-spacing:0.16em;}
+.btn span{position:relative;z-index:2;display:inline-flex;align-items:center;}
+.btn::before{
+  content:"";position:absolute;top:50%;left:50%;
+  width:220%;padding-bottom:220%;border-radius:50%;
+  transform:translate(-50%,-50%) scale(0);
+  transition:transform .55s var(--ease);
+  z-index:1;
+}
+.btn:hover::before{transform:translate(-50%,-50%) scale(1);}
+
+.btn-primary{background:var(--ink);color:var(--paper);}
+.btn-primary::before{background:var(--accent);}
+.btn-primary:hover{color:#fff;box-shadow:0 16px 30px -10px rgba(173,90,50,0.4);}
+.btn-outline{border-color:var(--line-strong);color:var(--ink);}
+.btn-outline::before{background:var(--ink);}
+.btn-outline:hover{border-color:var(--ink);color:var(--paper);}
+.btn-outline-light{border-color:var(--dark-line-strong);color:var(--paper);}
+.btn-outline-light::before{background:var(--paper);}
+.btn-outline-light:hover{border-color:var(--paper);color:var(--dark);}
+.btn-block{width:100%;}
+::selection{background:var(--accent);color:#fff;}
+
+.progressline{position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:999;width:0%;}
+
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;padding:26px 0;
+  transition:padding .4s var(--ease), background .4s var(--ease), border-color .4s var(--ease);
+}
+header.scrolled{padding:16px 0;background:rgba(20,18,16,0.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--dark-line);}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.logo{font-family:'Fraunces',serif;font-size:26px;color:var(--paper);display:flex;align-items:baseline;gap:2px;letter-spacing:0.01em;}
+.logo em{color:var(--accent-light);}
+.nav-links{display:flex;gap:34px;font-size:13px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;color:#B7AF9C;}
+.nav-links a{position:relative;padding-bottom:4px;}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent-light);transition:width .35s var(--ease);}
+.nav-links a:hover::after{width:100%;}
+.nav-links a:hover{color:#fff;}
+@media(max-width:980px){.nav-links{display:none;}}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100svh;position:relative;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  background:var(--dark);text-align:center;
+  overflow:hidden;padding-top:150px;
+}
+.hero-bg{position:absolute;inset:-4%;z-index:-2;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:sepia(0.1) saturate(1.08) brightness(0.56) contrast(1.06);transition:transform 0.2s linear;}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 900px 700px at 50% 42%, rgba(27,20,14,0.25), rgba(27,20,14,0.72) 72%),
+    linear-gradient(180deg, rgba(27,20,14,0.55) 0%, rgba(27,20,14,0.2) 30%, rgba(27,20,14,0.55) 68%, rgba(27,20,14,0.95) 100%);
+}
+.hero-top-tag{
+  position:relative;z-index:3;margin-bottom:38px;
+  display:flex;justify-content:center;
+  opacity:0;transform:translateY(14px);
+  animation:heroFadeUp 1.1s var(--ease) 0.3s forwards;
+}
+.hero-top-tag span{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;
+  color:#E4D6C4;border:1px solid var(--dark-line-strong);padding:10px 22px;
+  backdrop-filter:blur(6px);background:rgba(27,20,14,0.35);
+}
+.hero-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;}
+.hero-content .inner{max-width:920px;display:flex;flex-direction:column;align-items:center;}
+.hero-content h1{
+  font-size:clamp(42px,8vw,108px);color:#fff;font-weight:400;
+  opacity:0;transform:translateY(30px);
+  animation:heroFadeUp 1.2s var(--ease) 0.5s forwards;
+}
+.hero-content h1 .line{display:block;}
+.hero-content h1 em{color:var(--accent-light);}
+.hero-sub{
+  margin-top:28px;font-size:19px;color:#E4D9C7;max-width:52ch;line-height:1.75;font-weight:300;
+  opacity:0;transform:translateY(20px);
+  animation:heroFadeUp 1.2s var(--ease) 0.75s forwards;
+}
+.hero-actions{
+  display:flex;gap:18px;margin-top:42px;flex-wrap:wrap;justify-content:center;
+  opacity:0;transform:translateY(20px);
+  animation:heroFadeUp 1.2s var(--ease) 0.95s forwards;
+}
+@keyframes heroFadeUp{to{opacity:1;transform:translateY(0);}}
+
+.hero-stats{
+  position:relative;z-index:3;margin-top:76px;
+  display:flex;justify-content:center;flex-wrap:wrap;gap:56px 0;
+  opacity:0;animation:heroFadeUp 1.2s var(--ease) 1.15s forwards;
+  width:100%;max-width:1040px;
+}
+.hero-stat{padding:0 40px;text-align:center;}
+.hero-stat b{
+  display:block;font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+  font-size:clamp(28px,3vw,42px);color:#fff;
+}
+.hero-stat span{font-size:12px;color:#B0A28D;letter-spacing:0.02em;font-family:'IBM Plex Mono',monospace;}
+@media(max-width:900px){
+  .hero{padding-top:118px;}
+  .hero-stats{gap:36px 0;margin-top:52px;}
+  .hero-stat{padding:0 18px;width:50%;}
+  .hero-actions .btn{width:100%;}
+  .hero-actions{flex-direction:column;}
+}
+.scroll-indicator{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  opacity:0;animation:heroFadeUp 1.2s var(--ease) 1.3s forwards;
+}
+.scroll-indicator span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.2em;color:#B0A28D;}
+.scroll-indicator .rail{width:1px;height:40px;background:var(--dark-line-strong);position:relative;overflow:hidden;}
+.scroll-indicator .rail i{position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--accent-light);animation:railmove 2s ease-in-out infinite;}
+@keyframes railmove{0%{top:-100%;}50%{top:0%;}100%{top:100%;}}
+@media(max-width:700px){.scroll-indicator{display:none;}}
+
+/* ---------- SECTION COMMON ---------- */
+.pad{padding:150px 0;}
+@media(max-width:900px){.pad{padding:96px 0;}}
+@media(max-width:600px){.pad{padding:76px 0;}}
+.on-dark{background:var(--dark);color:var(--paper);}
+.on-dark h2,.on-dark h3{color:#fff;}
+.on-dark p{color:#C9C2AE;}
+.section-head{max-width:680px;margin-bottom:64px;}
+.section-head h2{font-size:clamp(36px,5.4vw,64px);margin-top:18px;font-weight:400;}
+.section-head p.lead{margin-top:20px;color:var(--ink-soft);font-size:18px;line-height:1.75;max-width:56ch;font-weight:300;}
+
+[data-reveal]{opacity:0;transform:translateY(38px);transition:opacity 1s var(--ease), transform 1s var(--ease);}
+[data-reveal].visible{opacity:1;transform:translateY(0);}
+[data-reveal-scale]{opacity:0;transform:scale(0.97);transition:opacity 1.1s var(--ease-soft), transform 1.1s var(--ease-soft);}
+[data-reveal-scale].visible{opacity:1;transform:scale(1);}
+
+.blob{
+  position:absolute;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity:0.08;filter:blur(10px);
+  animation:blobfloat 14s ease-in-out infinite;
+}
+@keyframes blobfloat{
+  0%,100%{transform:translate(0,0) scale(1);}
+  33%{transform:translate(24px,-18px) scale(1.08);}
+  66%{transform:translate(-18px,14px) scale(0.95);}
+}
+
+/* ---------- marquee ---------- */
+.trust-strip{background:var(--dark-2);padding:22px 0;overflow:hidden;border-top:1px solid var(--dark-line);border-bottom:1px solid var(--dark-line);}
+.trust-track{display:flex;gap:0;white-space:nowrap;animation:marquee 32s linear infinite;width:max-content;}
+.trust-track span{
+  font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:#8A8272;
+  display:flex;align-items:center;gap:0;padding:0 40px;position:relative;
+}
+.trust-track span:not(:last-child)::after{content:"—";position:absolute;right:-2px;color:#4A453C;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ---------- BLOCK 2: WHY — editorial split ---------- */
+.why-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:80px;align-items:start;}
+.why-quote{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(26px,2.6vw,34px);line-height:1.4;color:var(--ink);}
+.why-quote em{color:var(--accent);font-style:italic;}
+.why-attrib{margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.05em;color:var(--stone);text-transform:uppercase;}
+.compare-list{display:flex;flex-direction:column;}
+.compare-item{
+  display:grid;grid-template-columns:1fr auto;gap:24px;align-items:baseline;
+  padding:24px 0;border-bottom:1px solid var(--line);
+}
+.compare-item:first-child{padding-top:0;}
+.compare-item .ct-label{font-size:16px;color:var(--ink-soft);}
+.compare-item .ct-val{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.03em;
+  color:var(--accent);white-space:nowrap;font-weight:500;
+}
+.compare-item .ct-val.muted{color:var(--stone);text-decoration:line-through;}
+.why-photo-full{margin-top:70px;position:relative;overflow:hidden;height:52vw;max-height:560px;min-height:320px;}
+.why-photo-full img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease-soft);}
+.why-photo-full:hover img{transform:scale(1.045);}
+.why-photo-caption{
+  position:absolute;left:0;bottom:0;right:0;
+  padding:26px 32px;
+  background:linear-gradient(0deg,rgba(20,18,16,0.75),transparent);
+  color:#fff;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.05em;
+}
+@media(max-width:900px){.why-grid{grid-template-columns:1fr;gap:48px;}}
+
+/* ---------- BLOCK 3: SERVICES — editorial numbered list ---------- */
+.services-list{border-top:1px solid var(--dark-line);}
+.service-row{
+  display:grid;grid-template-columns:110px 1fr 1fr;gap:32px;align-items:start;
+  padding:44px 0;border-bottom:1px solid var(--dark-line);
+  transition:background .5s var(--ease), padding-left .5s var(--ease), opacity 1s var(--ease), transform 1s var(--ease);
+}
+.service-row:hover{background:rgba(247,241,230,0.025);padding-left:14px;}
+.service-idx{font-family:'Fraunces',serif;font-style:italic;font-size:44px;color:var(--accent-light);transition:transform .5s var(--ease);}
+.service-row:hover .service-idx{transform:translateX(4px) scale(1.06);}
+.service-row h3{font-size:clamp(26px,2.6vw,34px);color:#fff;font-weight:400;}
+.service-row p{color:#B7AF9C;font-size:15.5px;line-height:1.7;max-width:52ch;padding-top:8px;}
+.service-row:nth-of-type(1){transition-delay:0s;}
+.service-row:nth-of-type(2){transition-delay:.06s;}
+.service-row:nth-of-type(3){transition-delay:.1s;}
+.service-row:nth-of-type(4){transition-delay:.06s;}
+.service-row:nth-of-type(5){transition-delay:.1s;}
+.service-row:nth-of-type(6){transition-delay:.14s;}
+@media(max-width:800px){
+  .service-row{grid-template-columns:1fr;gap:10px;padding:32px 0;}
+  .service-idx{font-size:30px;}
+}
+
+/* ---------- BLOCK 4: PROCESS — animated zigzag timeline ---------- */
+.process-timeline{position:relative;margin-top:30px;padding:10px 0 30px;}
+.process-line-track{
+  position:absolute;left:50%;top:8px;bottom:8px;width:2px;
+  background:var(--line-strong);transform:translateX(-50%);z-index:0;
+}
+.process-line-fill{
+  position:absolute;left:0;top:0;width:100%;height:0%;
+  background:linear-gradient(180deg,var(--accent-light),var(--accent));
+  transition:height .25s linear;
+}
+.process-step{
+  position:relative;display:grid;grid-template-columns:1fr 78px 1fr;align-items:center;
+  margin-bottom:64px;min-height:100px;
+}
+.process-step:last-child{margin-bottom:0;}
+.process-node{
+  grid-column:2;width:60px;height:60px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--stone);
+  position:relative;z-index:2;transition:border-color .6s var(--ease), color .6s var(--ease), transform .6s var(--ease), background .6s var(--ease);
+}
+.process-step.visible .process-node{border-color:var(--accent);color:var(--accent);transform:scale(1.08);background:var(--paper);}
+.process-card{
+  max-width:420px;opacity:0;transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.process-step:nth-child(odd) .process-card{grid-column:1;justify-self:end;text-align:right;transform:translateX(-30px);}
+.process-step:nth-child(even) .process-card{grid-column:3;justify-self:start;text-align:left;transform:translateX(30px);}
+.process-step.visible .process-card{opacity:1;transform:translateX(0);}
+.process-card .ptag{
+  display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--accent);border:1px solid var(--line-strong);padding:5px 12px;margin-bottom:12px;
+}
+.process-card h4{font-family:'Fraunces',serif;font-size:26px;margin-bottom:10px;font-weight:400;}
+.process-card p{font-size:15px;color:var(--ink-soft);line-height:1.65;}
+@media(max-width:760px){
+  .process-line-track{left:22px;}
+  .process-step{grid-template-columns:44px 1fr;margin-bottom:44px;}
+  .process-node{grid-column:1;width:44px;height:44px;font-size:17px;}
+  .process-step:nth-child(odd) .process-card,.process-step:nth-child(even) .process-card{
+    grid-column:2;justify-self:start;text-align:left;transform:translateX(20px);padding-left:6px;
+  }
+}
+
+/* ---------- BLOCK 5: PORTFOLIO — case studies ---------- */
+.case-list{display:flex;flex-direction:column;gap:2px;}
+.case{
+  position:relative;display:grid;grid-template-columns:1fr 1.3fr;gap:0;
+  border:1px solid var(--line);background:var(--paper);
+  overflow:hidden;cursor:pointer;
+}
+.case[data-reveal]:nth-of-type(odd){transform:translateX(-46px);}
+.case[data-reveal]:nth-of-type(even){transform:translateX(46px);}
+.case[data-reveal].visible{transform:translateX(0);}
+.case-media{position:relative;overflow:hidden;height:340px;order:2;}
+.case-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-soft);}
+.case:hover .case-media img{transform:scale(1.06);}
+.case-info{padding:44px 46px;display:flex;flex-direction:column;justify-content:center;order:1;}
+.case-idx{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--stone);letter-spacing:0.08em;}
+.case-info h3{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(28px,3vw,40px);margin:16px 0 14px;font-weight:400;}
+.case-meta{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;}
+.case-meta span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);border:1px solid var(--line-strong);padding:6px 12px;letter-spacing:0.02em;}
+.case-info p{color:var(--ink-soft);font-size:15px;line-height:1.7;max-width:46ch;}
+.case-arrow{
+  position:absolute;right:36px;top:36px;z-index:4;
+  width:52px;height:52px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .5s var(--ease), background .3s;
+  order:3;
+}
+.case:hover .case-arrow{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);}
+.case:hover .case-arrow svg{stroke:#fff;}
+@media(max-width:900px){
+  .case{grid-template-columns:1fr;}
+  .case-media{order:1;height:260px;}
+  .case-info{order:2;padding:32px 26px;}
+  .case-arrow{display:none;}
+}
+
+/* ---------- BLOCK 6: CONFIGURATOR QUIZ (replaces game) ---------- */
+.calc-section{background:var(--dark);color:var(--paper);}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.calc-copy p.lead-txt{color:#C9C2AE;font-size:17px;line-height:1.8;margin-top:20px;max-width:46ch;font-weight:300;}
+.calc-note{
+  margin-top:34px;display:flex;gap:14px;align-items:flex-start;
+  padding:20px 22px;border:1px solid var(--dark-line);background:rgba(246,242,234,0.02);
+}
+.calc-note svg{flex-shrink:0;width:22px;height:22px;color:var(--accent-light);margin-top:2px;}
+.calc-note p{font-size:13.5px;color:#B7AF9C;line-height:1.6;}
+
+.quiz-shell{background:var(--dark-2);border:1px solid var(--dark-line);padding:46px 42px;position:relative;overflow:hidden;min-height:480px;display:flex;flex-direction:column;}
+.quiz-progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;}
+.quiz-progress-text{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#9A9384;letter-spacing:.04em;}
+.quiz-dots{display:flex;gap:7px;}
+.quiz-dot{width:24px;height:3px;background:var(--dark-line-strong);transition:background .4s var(--ease);}
+.quiz-dot.active{background:var(--accent-light);}
+.quiz-dot.done{background:var(--accent);}
+
+.quiz-step{display:none;flex-direction:column;flex-grow:1;}
+.quiz-step.active{display:flex;animation:quizIn .55s var(--ease);}
+@keyframes quizIn{from{opacity:0;transform:translateX(26px);}to{opacity:1;transform:translateX(0);}}
+
+.quiz-question{font-family:'Fraunces',serif;font-size:clamp(23px,2.4vw,29px);color:#fff;margin-bottom:8px;font-weight:400;line-height:1.2;}
+.quiz-sub{font-size:13.5px;color:#B0A28D;margin-bottom:30px;line-height:1.6;}
+.quiz-body{flex-grow:1;}
+.quiz-nav{display:flex;gap:12px;margin-top:auto;padding-top:30px;}
+.quiz-nav .btn{flex-grow:1;}
+.quiz-back{flex-grow:0 !important;width:56px;padding:19px 0 !important;}
+.quiz-back span::after{display:none !important;}
+
+.calc-row{margin-bottom:0;}
+.calc-label-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;}
+.calc-label-row label{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.06em;text-transform:uppercase;color:#9A9384;}
+.calc-label-row .calc-value{font-family:'Fraunces',serif;font-style:italic;font-size:26px;color:#fff;}
+
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:2px;
+  background:var(--dark-line-strong);outline:none;border-radius:0;margin-top:10px;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--accent-light);border:3px solid var(--dark-2);
+  cursor:pointer;box-shadow:0 0 0 1px var(--accent-light);
+  transition:transform .25s;
+}
+input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.2);}
+input[type="range"]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;background:var(--accent-light);
+  border:3px solid var(--dark-2);cursor:pointer;box-shadow:0 0 0 1px var(--accent-light);
+}
+
+.calc-toggle-group{display:flex;flex-direction:column;gap:2px;}
+.calc-toggle{
+  padding:18px 20px;text-align:left;
+  font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.02em;
+  border:1px solid var(--dark-line-strong);color:#D6CFC0;
+  transition:all .3s var(--ease);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.calc-toggle::after{content:"";width:16px;height:16px;border-radius:50%;border:1px solid var(--dark-line-strong);flex-shrink:0;transition:all .3s var(--ease);}
+.calc-toggle.active{background:rgba(214,135,83,0.1);color:#fff;border-color:var(--accent-light);}
+.calc-toggle.active::after{border-color:var(--accent-light);background:var(--accent-light);box-shadow:inset 0 0 0 3px var(--dark-2);}
+
+/* scanning phase */
+.quiz-scan{display:none;flex-direction:column;align-items:center;justify-content:center;flex-grow:1;text-align:center;}
+.quiz-scan.active{display:flex;animation:quizIn .5s var(--ease);}
+.scan-frame{
+  width:100%;max-width:260px;height:150px;position:relative;overflow:hidden;
+  border:1px solid var(--dark-line-strong);margin-bottom:26px;
+  background-image:linear-gradient(var(--dark-line) 1px, transparent 1px),linear-gradient(90deg,var(--dark-line) 1px, transparent 1px);
+  background-size:18px 18px;background-color:rgba(255,255,255,0.015);
+}
+.scan-frame::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at center, transparent 40%, var(--dark-2) 100%);
+}
+.scan-line{
+  position:absolute;left:0;right:0;height:2px;top:0;
+  background:linear-gradient(90deg,transparent,var(--accent-light),transparent);
+  box-shadow:0 0 18px 3px var(--accent-light);
+  animation:scanmove 1.7s ease-in-out infinite;
+}
+@keyframes scanmove{0%{top:0%;}50%{top:98%;}100%{top:0%;}}
+.scan-status{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#D6BB9E;letter-spacing:.03em;min-height:20px;transition:opacity .3s;}
+.scan-percent{font-family:'Fraunces',serif;font-style:italic;font-size:42px;color:#fff;margin-top:12px;}
+
+/* results phase */
+.quiz-result{display:none;flex-direction:column;flex-grow:1;}
+.quiz-result.active{display:flex;animation:quizIn .6s var(--ease);}
+.quiz-result-label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9A9384;margin-bottom:12px;}
+.quiz-result-value{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(32px,4.2vw,50px);color:#fff;}
+.quiz-bonus-badge{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;width:fit-content;
+  font-family:'IBM Plex Mono',monospace;font-size:13px;color:#fff;
+  background:var(--accent);padding:10px 18px;letter-spacing:.02em;
+  transform:scale(0.9);opacity:0;animation:badgePop .5s var(--ease) .35s forwards;
+}
+@keyframes badgePop{to{transform:scale(1);opacity:1;}}
+.quiz-result-summary{margin-top:auto;padding-top:24px;border-top:1px solid var(--dark-line);display:flex;flex-direction:column;gap:9px;}
+.quiz-result-summary div{display:flex;justify-content:space-between;font-size:13px;color:#9A9384;font-family:'IBM Plex Mono',monospace;}
+.quiz-result-summary div b{color:#fff;font-weight:500;}
+.quiz-restart{margin-top:18px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#9A9384;text-decoration:underline;cursor:pointer;letter-spacing:.03em;}
+.quiz-restart:hover{color:var(--accent-light);}
+
+.calc-copy[data-reveal]{transform:translateX(-40px);}
+.calc-copy[data-reveal].visible{transform:translateX(0);}
+.quiz-shell[data-reveal]{transform:translateX(40px);}
+.quiz-shell[data-reveal].visible{transform:translateX(0);}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr;gap:44px;}.quiz-shell{padding:36px 26px;min-height:0;}}
+
+
+/* ---------- BLOCK 7: REVIEWS ---------- */
+.reviews-rail{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+.review-card{
+  background:var(--paper);padding:40px 34px;display:flex;flex-direction:column;
+  opacity:0;transform:translateY(30px) scale(0.96);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.review-card.visible{opacity:1;transform:translateY(0) scale(1);}
+.reviews-rail .review-card:nth-of-type(3n+1){transition-delay:0s;}
+.reviews-rail .review-card:nth-of-type(3n+2){transition-delay:.12s;}
+.reviews-rail .review-card:nth-of-type(3n+3){transition-delay:.24s;}
+.review-quote-mark{font-family:'Fraunces',serif;font-style:italic;font-size:56px;color:var(--accent);line-height:0.6;margin-bottom:14px;}
+.review-text{font-family:'Fraunces',serif;font-size:19px;line-height:1.5;color:var(--ink);font-style:italic;flex-grow:1;}
+.review-foot{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;}
+.avatar{
+  width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;flex-shrink:0;
+}
+.review-name{font-size:14.5px;font-weight:600;}
+.review-meta{font-size:11.5px;color:var(--stone);font-family:'IBM Plex Mono',monospace;letter-spacing:0.02em;}
+@media(max-width:900px){.reviews-rail{grid-template-columns:1fr;}}
+
+/* ---------- BLOCK 8: FAQ (standalone) ---------- */
+.faq-section{background:var(--paper-2);}
+.faq-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap;}
+.faq-top .section-head{margin-bottom:0;}
+.faq-top-note{max-width:340px;font-size:14.5px;color:var(--ink-soft);line-height:1.65;padding:18px 20px;border-left:2px solid var(--accent);}
+.faq-columns{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;}
+.faq-item{border-bottom:1px solid var(--line-strong);}
+.faq-q{
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;
+  padding:24px 0;font-size:17px;font-weight:500;color:var(--ink);font-family:'Work Sans',sans-serif;
+}
+.faq-q .plus{font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--accent);transition:transform .4s var(--ease);flex-shrink:0;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);}
+.faq-a p{padding:0 0 24px;font-size:15px;color:var(--ink-soft);line-height:1.7;max-width:52ch;}
+@media(max-width:800px){.faq-columns{grid-template-columns:1fr;}}
+
+/* ---------- BLOCK 9: CONTACT ---------- */
+.contact-section{background:var(--dark);color:var(--paper);}
+.contact-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;}
+.contact-left h2{font-size:clamp(34px,4.6vw,54px);}
+.contact-channels{display:flex;flex-direction:column;margin-top:40px;}
+.channel-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 4px;border-bottom:1px solid var(--dark-line);
+  font-family:'IBM Plex Mono',monospace;font-size:14.5px;letter-spacing:0.02em;
+  transition:padding-left .35s var(--ease), color .3s;
+}
+.channel-btn:hover{padding-left:14px;color:var(--accent-light);}
+.channel-btn .arrow{transition:transform .35s var(--ease);}
+.channel-btn:hover .arrow{transform:translateX(6px);}
+
+.contact-form{background:var(--paper);color:var(--ink);padding:44px 38px;box-shadow:var(--shadow-strong);}
+.contact-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-field{margin-bottom:18px;}
+.form-field label{display:block;font-size:12px;color:var(--stone);margin-bottom:9px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;text-transform:uppercase;}
+.form-field input,.form-field select{
+  width:100%;background:transparent;border:none;border-bottom:1px solid var(--line-strong);color:var(--ink);
+  padding:12px 2px;font-family:'Work Sans',sans-serif;font-size:16px;transition:border-color .3s;
+}
+.form-field input:focus,.form-field select:focus{outline:none;border-color:var(--accent);}
+.consent{font-size:11.5px;color:var(--stone);margin-top:16px;line-height:1.6;}
+.thankyou{text-align:center;padding:14px 0;}
+.thankyou .check{width:60px;height:60px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:#fff;font-size:26px;}
+
+footer{border-top:1px solid var(--dark-line);padding:40px 0 120px;background:var(--dark-2);color:#8A8272;}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;font-family:'IBM Plex Mono',monospace;}
+.footer-row a{color:#C9C2AE;}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:48px;}.contact-form .row2{grid-template-columns:1fr;}}
+
+/* ---------- MOBILE STICKY CTA ---------- */
+.mobile-cta{
+  position:fixed;bottom:0;left:0;right:0;z-index:200;display:none;
+  background:rgba(20,18,16,0.95);backdrop-filter:blur(10px);
+  border-top:1px solid var(--dark-line);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));gap:10px;
+}
+.mobile-cta a{flex:1;}
+@media(max-width:700px){.mobile-cta{display:flex;}body{padding-bottom:78px;}}
+
+/* ---------- LIGHTBOX ---------- */
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(10,9,7,0.95);display:flex;align-items:center;justify-content:center;padding:30px;opacity:0;visibility:hidden;transition:opacity .4s;}
+.lightbox.active{opacity:1;visibility:visible;}
+.lightbox img{max-width:100%;max-height:88vh;box-shadow:var(--shadow-strong);}
+.lightbox-close{position:absolute;top:24px;right:24px;width:46px;height:46px;border:1px solid var(--dark-line-strong);border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;}
+
+/* ---------- LEAD MODAL ---------- */
+.lead-modal{position:fixed;inset:0;z-index:400;background:rgba(10,9,7,0.88);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .4s;}
+.lead-modal.active{opacity:1;visibility:visible;}
+.lead-card{background:var(--paper);color:var(--ink);max-width:440px;width:100%;padding:46px 38px;position:relative;transform:translateY(16px) scale(.97);transition:transform .4s var(--ease);box-shadow:var(--shadow-strong);}
+.lead-modal.active .lead-card{transform:translateY(0) scale(1);}
+.lead-card .close-x{position:absolute;top:16px;right:18px;color:var(--stone);font-size:20px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;}
+.lead-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;}
+.lead-title{font-family:'Fraunces',serif;font-style:italic;font-size:34px;margin:12px 0 6px;font-weight:400;}
+.lead-desc{font-size:14.5px;color:var(--ink-soft);margin-bottom:26px;line-height:1.65;}
+
+@media(max-width:520px){
+  .wrap{padding:0 20px;}
+  .service-row,.case-info,.contact-form,.calc-panel{padding-left:22px;padding-right:22px;}
+  .review-card{padding:32px 24px;}
+}
+</style>
+</head>
+<body>
+<div class="progressline" id="progressline"></div>
+
+<header id="siteHeader">
+  <div class="wrap header-row">
+    <a href="#top" class="logo">Design<em>LAB</em></a>
+    <nav class="nav-links">
+      <a href="#why">Підхід</a>
+      <a href="#services">Послуги</a>
+      <a href="#process">Процес</a>
+      <a href="#portfolio">Кейси</a>
+      <a href="#calculator">Прорахунок</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#faq">Питання</a>
+    </nav>
+    <a href="#contact" class="btn btn-outline-light"><span>Заявка</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ BLOCK 1 — HERO ============ -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img class="grade" src="https://ireland.apollo.olxcdn.com:443/v1/files/kh80uu0t4d0p1-UA/image;s=2400x1500" alt="Готовий інтер'єр вітальні після ремонту DesignLAB">
+    </div>
+    <div class="hero-top-tag"><span>Приватна студія ремонту · Київ · з 2016 року</span></div>
+    <div class="wrap hero-content">
+      <div class="inner">
+        <h1><span class="line">Квартира,</span><span class="line">яку хочеться <em>показувати</em></span></h1>
+        <p class="hero-sub">Авторський дизайн-проєкт і ремонт «під ключ» від власної бригади — без посередників і субпідрядників. Кошторис фіксується в договорі до першого дня робіт.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary"><span>Отримати прорахунок</span></a>
+          <a href="#portfolio" class="btn btn-outline-light"><span>Переглянути кейси</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats wrap" style="padding-left:0;padding-right:0;">
+      <div class="hero-stat"><b data-count data-prefix="15–" data-to="20" data-suffix="%">15–0%</b><span>економії без посередників</span></div>
+      <div class="hero-stat"><b data-count data-to="100" data-suffix="%">0%</b><span>власна бригада, без субпідряду</span></div>
+      <div class="hero-stat"><b data-count data-from="9" data-to="0" data-suffix="">9</b><span>прихованих статей у кошторисі</span></div>
+      <div class="hero-stat"><b data-count data-to="9" data-suffix=" років">0 років</b><span>ремонтуємо квартири в Києві</span></div>
+    </div>
+    <div class="scroll-indicator"><span>ГОРТАЙТЕ</span><div class="rail"><i></i></div></div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-track">
+      <span>Дизайн-проєкт у подарунок</span>
+      <span>Власна бригада</span>
+      <span>Фіксована ціна в договорі</span>
+      <span>Оптові ціни на матеріали</span>
+      <span>Узаконення перепланувань ДАБІ</span>
+      <span>Здача під клінінг</span>
+      <span>Дизайн-проєкт у подарунок</span>
+      <span>Власна бригада</span>
+      <span>Фіксована ціна в договорі</span>
+      <span>Оптові ціни на матеріали</span>
+      <span>Узаконення перепланувань ДАБІ</span>
+      <span>Здача під клінінг</span>
+    </div>
+  </div>
+
+  <!-- ============ BLOCK 2 — WHY ============ -->
+  <section class="pad" id="why">
+    <div class="blob" style="width:420px;height:420px;top:-80px;right:-120px;"></div>
+    <div class="wrap">
+      <div class="why-grid">
+        <div data-reveal>
+          <span class="eyebrow">Філософія студії</span>
+          <p class="why-quote" style="margin-top:24px;">Ми переконані: <em>найкращий ремонт</em> — той, де замовник напряму розмовляє з людьми, що тримають інструмент у руках.</p>
+          <p class="why-attrib">— Антон, засновник DesignLAB</p>
+        </div>
+        <div data-reveal>
+          <span class="eyebrow">Без посередників</span>
+          <h2 style="font-size:clamp(28px,3.4vw,40px);margin-top:16px;">Що це означає для вас на практиці</h2>
+          <div class="compare-list" style="margin-top:28px;">
+            <div class="compare-item"><span class="ct-label">Націнка посередника за передоручення робіт</span><span class="ct-val muted">+15–20%</span></div>
+            <div class="compare-item"><span class="ct-label">Скільки ви платите зверху у DesignLAB</span><span class="ct-val">0%</span></div>
+            <div class="compare-item"><span class="ct-label">Хто відповідає за брак і терміни</span><span class="ct-val">Один бригадир, весь об'єкт</span></div>
+            <div class="compare-item"><span class="ct-label">Зміни кошторису під час робіт</span><span class="ct-val">Заборонені договором</span></div>
+            <div class="compare-item"><span class="ct-label">Закупівля матеріалів</span><span class="ct-val">За оптовими цінами постачальників</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-photo-full" data-reveal-scale>
+        <img class="grade" src="https://ireland.apollo.olxcdn.com:443/v1/files/ctia2v1tbawf3-UA/image;s=2200x1400" alt="Майстер DesignLAB під час чорнових робіт на об'єкті">
+        <div class="why-photo-caption">Наш об'єкт · Печерський район · чорнові роботи</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 3 — SERVICES ============ -->
+  <section class="pad on-dark" id="services">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow on-dark">Що входить у послугу</span>
+        <h2>Від ідеї на папері<br>до фінального клінінгу</h2>
+        <p class="lead">Один договір, одна бригада — і жодного «це не входить у кошторис» по ходу ремонту.</p>
+      </div>
+
+      <div class="services-list">
+        <div class="service-row" data-reveal>
+          <div class="service-idx">01</div>
+          <h3>Дизайн-проєкт</h3>
+          <p>Штатний дизайнер створює не картинку для настрою, а ергономічний, технічно правильний проєкт з урахуванням вашого бюджету.</p>
+        </div>
+        <div class="service-row" data-reveal>
+          <div class="service-idx">02</div>
+          <h3>Чорнові роботи</h3>
+          <p>Електрика, сантехніка, штукатурка та стяжка — фундамент, від якого залежить, скільки прослужить ремонт.</p>
+        </div>
+        <div class="service-row" data-reveal>
+          <div class="service-idx">03</div>
+          <h3>Чистове оздоблення</h3>
+          <p>Ідеальні поверхні, стики та лінії — рівень деталізації, який видно неозброєним оком.</p>
+        </div>
+        <div class="service-row" data-reveal>
+          <div class="service-idx">04</div>
+          <h3>Закупівля матеріалів</h3>
+          <p>Оптові ціни у перевірених постачальників чорнових і чистових матеріалів — ділимось знижками з вами.</p>
+        </div>
+        <div class="service-row" data-reveal>
+          <div class="service-idx">05</div>
+          <h3>Корпусні меблі</h3>
+          <p>Дизайн, виготовлення та монтаж меблів під конкретний метраж — без переплати за типові рішення.</p>
+        </div>
+        <div class="service-row" data-reveal>
+          <div class="service-idx">06</div>
+          <h3>Документи та ДАБІ</h3>
+          <p>Допомагаємо узаконити перепланування, реконструкцію та отримати документи, пов'язані з ДАБІ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 4 — PROCESS ============ -->
+  <section class="pad" id="process">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Як ми працюємо</span>
+        <h2>Шість кроків<br>до квартири мрії</h2>
+        <p class="lead">Прозорий процес без сюрпризів: ви завжди знаєте, на якому ви етапі.</p>
+      </div>
+      <div class="process-timeline" id="processTimeline">
+        <div class="process-line-track"><div class="process-line-fill" id="processFill"></div></div>
+
+        <div class="process-step">
+          <div class="process-card"><span class="ptag">Безкоштовно · 40 хв</span><h4>Виїзд на наш об'єкт</h4><p>Побачите якість робіт наживо, поставите будь-які запитання і отримаєте детальну консультацію без тиску й зобов'язань.</p></div>
+          <div class="process-node">01</div>
+          <div></div>
+        </div>
+
+        <div class="process-step">
+          <div></div>
+          <div class="process-node">02</div>
+          <div class="process-card"><span class="ptag">1–2 дні</span><h4>Виїзд на ваш об'єкт</h4><p>Точний обмір приміщення, обговорення побажань і підписання договору з умовами, зафіксованими на папері.</p></div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-card"><span class="ptag">7–14 днів</span><h4>Дизайн-проєкт</h4><p>Розробка й узгодження всіх деталей — від планування простору до фінальних матеріалів і фурнітури.</p></div>
+          <div class="process-node">03</div>
+          <div></div>
+        </div>
+
+        <div class="process-step">
+          <div></div>
+          <div class="process-node">04</div>
+          <div class="process-card"><span class="ptag">2–3 дні</span><h4>Кошторис</h4><p>Прозорий прорахунок вартості по кожному етапу — без «зірочок» і прихованих статей витрат.</p></div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-card"><span class="ptag">За графіком</span><h4>Ремонтні роботи</h4><p>Виконання за узгодженим графіком з регулярними фото- та відеозвітами прямо у Telegram чи Viber.</p></div>
+          <div class="process-node">05</div>
+          <div></div>
+        </div>
+
+        <div class="process-step">
+          <div></div>
+          <div class="process-node">06</div>
+          <div class="process-card"><span class="ptag">Готово до життя</span><h4>Здача об'єкта</h4><p>Фінальний клінінг і передача ключів — квартира готова до заселення того ж дня.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 5 — PORTFOLIO / CASES ============ -->
+  <section class="pad" id="portfolio" style="background:var(--paper-2);">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Портфоліо</span>
+        <h2>Не обіцянки —<br>готові об'єкти</h2>
+        <p class="lead">П'ять реальних квартир, які наша бригада провела від голих стін до заселення. Кожне фото — це наш об'єкт, а не картинка з каталогу.</p>
+      </div>
+
+      <div class="case-list">
+        <div class="case" data-reveal data-full="https://ireland.apollo.olxcdn.com:443/v1/files/f33hn1wygc7i-UA/image;s=1500x2000">
+          <div class="case-media"><img class="grade" src="https://ireland.apollo.olxcdn.com:443/v1/files/f33hn1wygc7i-UA/image;s=1500x2000" loading="lazy" alt="Ремонт вітальні під ключ, об'єкт DesignLAB Печерськ"></div>
+          <div class="case-info">
+            <span class="case-idx">Кейс 01</span>
+            <h3>Вітальня на Печерську</h3>
+            <div class="case-meta"><span>68 м²</span><span>2 кімнати</span><span>Дизайнерський ремонт</span></div>
+            <p>Повний цикл: від демонтажу до фінального клінінгу. Кошторис не змінився ні на гривню за весь час робіт.</p>
+          </div>
+          <div class="case-arrow"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="currentColor" stroke-width="1.4"/></svg></div>
+        </div>
+
+        <div class="case" data-reveal data-full="https://ireland.apollo.olxcdn.com:443/v1/files/1xpvzsr84v0w-UA/image;s=2000x1500">
+          <div class="case-media"><img class="grade" src="https://ireland.apollo.olxcdn.com:443/v1/files/1xpvzsr84v0w-UA/image;s=2000x1500" loading="lazy" alt="Ремонт кухні під ключ, об'єкт DesignLAB"></div>
+          <div class="case-info">
+            <span class="case-idx">Кейс 02</span>
+            <h3>Кухня-студія на Оболоні</h3>
+            <div class="case-meta"><span>54 м²</span><span>Студія</span><span>Корпусні меблі</span></div>
+            <p>Кухонний гарнітур виготовлений під точний метраж приміщення — без переплати за типові модулі.</p>
+          </div>
+          <div class="case-arrow"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="currentColor" stroke-width="1.4"/></svg></div>
+        </div>
+
+        <div class="case" data-reveal data-full="https://ireland.apollo.olxcdn.com:443/v1/files/nj8ozbunboib1-UA/image;s=2000x1500">
+          <div class="case-media"><img class="grade" src="https://ireland.apollo.olxcdn.com:443/v1/files/nj8ozbunboib1-UA/image;s=2000x1500" loading="lazy" alt="Ремонт спальні під ключ, об'єкт DesignLAB"></div>
+          <div class="case-info">
+            <span class="case-idx">Кейс 03</span>
+            <h3>Спальня, Дарницький район</h3>
+            <div class="case-meta"><span>82 м²</span><span>2 кімнати</span><span>Капітальний ремонт</span></div>
+            <p>Перепланування узгоджене з ДАБІ ще на етапі проєкту — жодних затримок під час здачі об'єкта.</p>
+          </div>
+          <div class="case-arrow"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="currentColor" stroke-width="1.4"/></svg></div>
+        </div>
+
+        <div class="case" data-reveal data-full="https://ireland.apollo.olxcdn.com:443/v1/files/q5gp59rai2te-UA/image;s=2000x1500">
+          <div class="case-media"><img class="grade" src="https://ireland.apollo.olxcdn.com:443/v1/files/q5gp59rai2te-UA/image;s=2000x1500" loading="lazy" alt="Ремонт санвузла під ключ, об'єкт DesignLAB"></div>
+          <div class="case-info">
+            <span class="case-idx">Кейс 04</span>
+            <h3>Санвузол, Позняки</h3>
+            <div class="case-meta"><span>45 м²</span><span>Студія</span><span>Чистове оздоблення</span></div>
+            <p>Точна укладка плитки й прихована сантехніка — деталі, які видно тільки коли вони зроблені бездоганно.</p>
+          </div>
+          <div class="case-arrow"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="currentColor" stroke-width="1.4"/></svg></div>
+        </div>
+
+        <div class="case" data-reveal data-full="https://ireland.apollo.olxcdn.com:443/v1/files/ff2iyq2d92ik2-UA/image;s=1500x2000">
+          <div class="case-media"><img class="grade" src="https://ireland.apollo.olxcdn.com:443/v1/files/ff2iyq2d92ik2-UA/image;s=1500x2000" loading="lazy" alt="Корпусні меблі кухня, об'єкт DesignLAB"></div>
+          <div class="case-info">
+            <span class="case-idx">Кейс 05</span>
+            <h3>Кухня, Голосіївський район</h3>
+            <div class="case-meta"><span>96 м²</span><span>3 кімнати</span><span>Меблі за розмірами</span></div>
+            <p>Складна перепланована квартира — від демонтажу несучих перегородок до готового інтер'єру за 4 місяці.</p>
+          </div>
+          <div class="case-arrow"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M14 4H6M14 4V12" stroke="currentColor" stroke-width="1.4"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-close" id="lightboxClose">✕</div>
+    <img id="lightboxImg" src="" alt="Перегляд фото ремонту">
+  </div>
+
+  <!-- ============ BLOCK 6 — CONFIGURATOR ============ -->
+  <section class="pad calc-section" id="calculator">
+    <div class="blob" style="width:520px;height:520px;bottom:-160px;left:-140px;opacity:0.1;"></div>
+    <div class="wrap calc-grid">
+      <div class="calc-copy" data-reveal>
+        <span class="eyebrow on-dark">Персональний прорахунок</span>
+        <h2 style="font-size:clamp(32px,4vw,50px);margin-top:18px;">Чотири питання —<br>і ми <em>порахуємо</em> ваш ремонт</h2>
+        <p class="lead-txt">Коротке опитування про вашу квартиру. В кінці ми проаналізуємо відповіді й покажемо орієнтовний бюджет та персональний бонус до договору.</p>
+        <div class="calc-note">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="1.4"/></svg>
+          <p>Це орієнтовний розрахунок. Точну суму ми назвемо після безкоштовного виїзду й обміру вашого об'єкта — вона фіксується в договорі.</p>
+        </div>
+      </div>
+
+      <div class="quiz-shell" data-reveal id="quizShell">
+        <div class="quiz-progress-row" id="quizProgressRow">
+          <span class="quiz-progress-text" id="quizProgressText">Крок 1 з 4</span>
+          <div class="quiz-dots" id="quizDots">
+            <div class="quiz-dot active"></div>
+            <div class="quiz-dot"></div>
+            <div class="quiz-dot"></div>
+            <div class="quiz-dot"></div>
+          </div>
+        </div>
+
+        <div class="quiz-step active" data-step="1">
+          <div class="quiz-body">
+            <div class="quiz-question">Яка площа вашої квартири?</div>
+            <div class="quiz-sub">Орієнтовно — точний метраж визначимо на безкоштовному обмірі.</div>
+            <div class="calc-row">
+              <div class="calc-label-row"><label>Площа</label><span class="calc-value" id="areaVal">65 м²</span></div>
+              <input type="range" id="areaSlider" min="25" max="180" value="65" step="1">
+            </div>
+          </div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next" data-next="2"><span>Далі</span></button></div>
+        </div>
+
+        <div class="quiz-step" data-step="2">
+          <div class="quiz-body">
+            <div class="quiz-question">Який рівень ремонту плануєте?</div>
+            <div class="quiz-sub">Це впливає на вибір матеріалів і обсяг робіт.</div>
+            <div class="calc-toggle-group" id="levelGroup">
+              <div class="calc-toggle" data-mult="1">Косметичний — оновлення без демонтажу</div>
+              <div class="calc-toggle active" data-mult="1.55">Капітальний — повна заміна інженерії</div>
+              <div class="calc-toggle" data-mult="2.15">Дизайнерський — індивідуальний проєкт</div>
+            </div>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn btn-outline-light quiz-back" data-back="1"><span>←</span></button>
+            <button class="btn btn-primary quiz-next" data-next="3"><span>Далі</span></button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="3">
+          <div class="quiz-body">
+            <div class="quiz-question">Дизайн-проєкт потрібен?</div>
+            <div class="quiz-sub">Якщо проєкт уже є — прибираємо цю статтю з кошторису.</div>
+            <div class="calc-toggle-group" id="projectGroup">
+              <div class="calc-toggle active" data-inc="0">Так, потрібен дизайн-проєкт</div>
+              <div class="calc-toggle" data-inc="1">У мене вже є готовий проєкт</div>
+            </div>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn btn-outline-light quiz-back" data-back="2"><span>←</span></button>
+            <button class="btn btn-primary quiz-next" data-next="4"><span>Далі</span></button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="4">
+          <div class="quiz-body">
+            <div class="quiz-question">Коли плануєте починати ремонт?</div>
+            <div class="quiz-sub">Впливає на розмір бонусу, який ми зафіксуємо для вас.</div>
+            <div class="calc-toggle-group" id="timingGroup">
+              <div class="calc-toggle active" data-bonus="2">Найближчим часом</div>
+              <div class="calc-toggle" data-bonus="1">Протягом 1–3 місяців</div>
+              <div class="calc-toggle" data-bonus="0">Ще обираю бригаду</div>
+            </div>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn btn-outline-light quiz-back" data-back="3"><span>←</span></button>
+            <button class="btn btn-primary" id="quizCalcBtn"><span>Розрахувати ремонт</span></button>
+          </div>
+        </div>
+
+        <div class="quiz-scan" id="quizScan">
+          <div class="scan-frame"><div class="scan-line"></div></div>
+          <div class="scan-status" id="scanStatus">Аналізуємо параметри...</div>
+          <div class="scan-percent" id="scanPercent">0%</div>
+        </div>
+
+        <div class="quiz-result" id="quizResult">
+          <div class="quiz-result-label">Ваш орієнтовний прорахунок</div>
+          <div class="quiz-result-value">₴<span id="priceFrom">0</span> – <span id="priceTo">0</span></div>
+          <div class="quiz-bonus-badge" id="calcBonus">Бонус: −7% до договору</div>
+          <div class="quiz-result-summary">
+            <div><span>Площа</span><b id="sumArea">65 м²</b></div>
+            <div><span>Рівень ремонту</span><b id="sumLevel">Капітальний</b></div>
+            <div><span>Дизайн-проєкт</span><b id="sumProject">Включено</b></div>
+          </div>
+          <button class="btn btn-primary btn-block" id="calcCta" style="margin-top:26px;"><span>Зафіксувати прорахунок і бонус</span></button>
+          <div class="quiz-restart" id="quizRestart">Пройти опитування ще раз</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="lead-modal" id="leadModal">
+    <div class="lead-card">
+      <div class="close-x" id="leadClose">✕</div>
+      <span class="lead-eyebrow">Ваш персональний прорахунок</span>
+      <h3 class="lead-title" id="leadTitle">₴780 000 – 910 000</h3>
+      <p class="lead-desc" id="leadDesc">Бонус −7% до договору зафіксовано на 24 години. Залиште номер — менеджер зателефонує протягом 15 хвилин і підтвердить точні умови.</p>
+      <form id="leadForm">
+        <div class="form-field"><label for="lName">Ім'я</label><input type="text" id="lName" placeholder="Як до вас звертатись" required></div>
+        <div class="form-field"><label for="lPhone">Телефон</label><input type="tel" id="lPhone" placeholder="+380 ХХ ХХХ ХХ ХХ" required></div>
+        <button type="submit" class="btn btn-primary btn-block"><span>Зафіксувати бонус</span></button>
+        <p class="consent">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних згідно з політикою конфіденційності.</p>
+      </form>
+      <div id="leadThanks" style="display:none;" class="thankyou">
+        <div class="check">✓</div>
+        <h3 class="lead-title">Заявку <em>прийнято</em></h3>
+        <p class="lead-desc">Дякуємо! Менеджер зателефонує вам протягом 15 хвилин, щоб узгодити виїзд на об'єкт і закріпити умови.</p>
+        <button class="btn btn-outline btn-block" id="leadDone"><span>Добре</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BLOCK 7 — REVIEWS ============ -->
+  <section class="pad" id="reviews">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Відгуки клієнтів</span>
+        <h2>Що кажуть ті,<br>хто вже переїхав</h2>
+      </div>
+      <div class="reviews-rail">
+        <div class="review-card" data-reveal><div class="review-quote-mark">"</div><p class="review-text">Найбільше боялась переплати посередникам — тут спілкувалась напряму з бригадиром. Кошторис жодного разу не «поплив».</p><div class="review-foot"><div class="avatar">ОК</div><div><div class="review-name">Олена К.</div><div class="review-meta">Печерськ · 68 м²</div></div></div></div>
+        <div class="review-card" data-reveal><div class="review-quote-mark">"</div><p class="review-text">Дизайн-проєкт зробили так, що студія перестала виглядати як коридор. Щотижня — фото- та відеозвіт у Telegram.</p><div class="review-foot"><div class="avatar">АМ</div><div><div class="review-name">Андрій М.</div><div class="review-meta">Оболонь · 54 м²</div></div></div></div>
+        <div class="review-card" data-reveal><div class="review-quote-mark">"</div><p class="review-text">Порівнювала три бригади — тут єдині одразу показали свій об'єкт наживо. Матеріали купували разом, вийшло дешевше.</p><div class="review-foot"><div class="avatar">МТ</div><div><div class="review-name">Марина Т.</div><div class="review-meta">Дарницький · 82 м²</div></div></div></div>
+        <div class="review-card" data-reveal><div class="review-quote-mark">"</div><p class="review-text">Швидко узгодили перепланування і допомогли з документами по ДАБІ. Здали на два дні раніше графіка.</p><div class="review-foot"><div class="avatar">ВС</div><div><div class="review-name">Віталій С.</div><div class="review-meta">Позняки · 45 м²</div></div></div></div>
+        <div class="review-card" data-reveal><div class="review-quote-mark">"</div><p class="review-text">Складна квартира з перепланування — жодних сюрпризів по грошах. Меблі зробили за нашими розмірами, не типовий модуль.</p><div class="review-foot"><div class="avatar">ІБ</div><div><div class="review-name">Ірина та Павло Б.</div><div class="review-meta">Голосіївський · 96 м²</div></div></div></div>
+        <div class="review-card" data-reveal><div class="review-quote-mark">"</div><p class="review-text">Здали квартиру в ідеальній чистоті, готову під заселення того ж дня. Договір і фіксована ціна зняли всю тривогу.</p><div class="review-foot"><div class="avatar">КР</div><div><div class="review-name">Костянтин Р.</div><div class="review-meta">Троєщина · 61 м²</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 8 — FAQ ============ -->
+  <section class="pad faq-section" id="faq">
+    <div class="wrap">
+      <div class="faq-top" data-reveal>
+        <div class="section-head">
+          <span class="eyebrow">Питання-відповіді</span>
+          <h2>Часті запитання</h2>
+        </div>
+        <p class="faq-top-note">Не знайшли відповіді? Напишіть напряму в Telegram чи Viber — відповідаємо особисто, без ботів і кол-центру.</p>
+      </div>
+
+      <div class="faq-columns" data-reveal>
+        <div>
+          <div class="faq-item open">
+            <div class="faq-q"><span>Скільки коштує виїзд і консультація?</span><span class="plus">+</span></div>
+            <div class="faq-a" style="max-height:120px;"><p>Нічого. Перший виїзд на наш об'єкт та детальна консультація — безкоштовні й ні до чого не зобов'язують.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span>Ціна зміниться під час ремонту?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Ні. Кошторис фіксується в договорі до початку робіт. Про будь-які додаткові роботи попереджаємо і узгоджуємо заздалегідь.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span>Ви працюєте з субпідрядниками?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Ні, лише власна перевірена бригада. Тому ви завжди знаєте, хто відповідає за конкретний етап робіт.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span>Скільки триває ремонт під ключ?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Залежить від метражу та складності — точні терміни зафіксуємо в договорі після обміру вашого об'єкта.</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="faq-item">
+            <div class="faq-q"><span>Чи даєте ви гарантію на роботи?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Так, гарантійні зобов'язання на всі виконані роботи прописані в договорі — з чіткими термінами по кожному виду робіт.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span>Як відбувається оплата?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Поетапно, за виконаними обсягами робіт — без передоплати за весь ремонт одразу. Графік платежів фіксується в договорі.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span>Що робити, якщо в процесі щось не сподобається?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Кожен етап узгоджуємо з вами заздалегідь — фото- та відеозвіти дозволяють помітити нюанс і виправити його одразу, а не після здачі.</p></div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span>Ви ремонтуєте квартири по всьому Києву?</span><span class="plus">+</span></div>
+            <div class="faq-a"><p>Так, працюємо по всій території Києва та найближчих передмістях. Виїзд бригади узгоджується під час першої консультації.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BLOCK 9 — CONTACT ============ -->
+  <section class="pad contact-section" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-left" data-reveal>
+        <span class="eyebrow on-dark">Останній крок</span>
+        <h2 style="margin-top:18px;">Ваш ремонт почнеться<br>з <em>однієї заявки</em></h2>
+        <p style="margin-top:18px;color:#E4D9C7;font-size:17px;max-width:46ch;line-height:1.7;">Виїзд, заміри та детальна консультація — безкоштовно і ні до чого не зобов'язують. Передзвонюємо протягом 15 хвилин у робочий час.</p>
+
+        <div class="contact-channels">
+          <a href="tel:+380000000000" class="channel-btn"><span>Подзвонити зараз</span><span class="arrow">→</span></a>
+          <a href="https://t.me/designlab7700" class="channel-btn"><span>Написати в Telegram</span><span class="arrow">→</span></a>
+          <a href="viber://chat" class="channel-btn"><span>Написати у Viber</span><span class="arrow">→</span></a>
+          <a href="https://instagram.com/designlab7700" class="channel-btn"><span>Instagram: наші об'єкти</span><span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <div class="contact-form">
+          <form id="mainForm">
+            <div class="row2">
+              <div class="form-field"><label for="mName">Ім'я</label><input type="text" id="mName" placeholder="Ваше ім'я" required></div>
+              <div class="form-field"><label for="mPhone">Телефон</label><input type="tel" id="mPhone" placeholder="+380 ХХ ХХХ ХХ ХХ" required></div>
+            </div>
+            <div class="form-field">
+              <label for="mType">Тип ремонту</label>
+              <select id="mType">
+                <option>Косметичний ремонт</option>
+                <option>Капітальний ремонт під ключ</option>
+                <option selected>Дизайнерський ремонт з проєктом</option>
+                <option>Ще не визначився(лась)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:10px;"><span>Отримати безкоштовний прорахунок</span></button>
+            <p class="consent">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних. Це не обов'язок — лише безкоштовна консультація.</p>
+          </form>
+          <div id="mainThanks" style="display:none;" class="thankyou">
+            <div class="check">✓</div>
+            <h3 class="lead-title">Заявку <em>прийнято</em></h3>
+            <p class="lead-desc">Дякуємо! Ми зв'яжемось з вами протягом 15 хвилин, щоб узгодити зручний час безкоштовного виїзду.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© 2026 DesignLAB. Ремонт квартир під ключ у Києві.</span>
+      <span><a href="https://instagram.com/designlab7700">Instagram</a> · <a href="tel:+380000000000">+38 (0ХХ) ХХХ-ХХ-ХХ</a></span>
+    </div>
+  </footer>
+
+</main>
+
+<div class="mobile-cta">
+  <a href="tel:+380000000000" class="btn btn-outline-light"><span>Подзвонити</span></a>
+  <a href="#contact" class="btn btn-primary"><span>Залишити заявку</span></a>
+</div>
+
+<script>
+(function(){
+"use strict";
+function safe(fn){ try{ fn(); }catch(err){ console.error("DesignLAB init error:", err); } }
+
+/* ---------- HERO STAT COUNT-UP ---------- */
+safe(function(){
+  var stats = document.querySelectorAll(".hero-stat b[data-count]");
+  if(!stats.length) return;
+  stats.forEach(function(el){
+    var to = parseFloat(el.dataset.to);
+    var from = el.dataset.from ? parseFloat(el.dataset.from) : 0;
+    var prefix = el.dataset.prefix || "";
+    var suffix = el.dataset.suffix || "";
+    var duration = 1500;
+    var startTime = null;
+    function step(ts){
+      if(!startTime) startTime = ts;
+      var progress = Math.min(1, (ts-startTime)/duration);
+      var eased = 1 - Math.pow(1-progress, 3);
+      var val = Math.round(from + (to-from)*eased);
+      el.textContent = prefix + val + suffix;
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    setTimeout(function(){ requestAnimationFrame(step); }, 1250);
+  });
+});
+
+/* ---------- HERO PARALLAX ---------- */
+safe(function(){
+  var heroImg = document.querySelector(".hero-bg img");
+  if(!heroImg) return;
+  var ticking = false;
+  window.addEventListener("scroll", function(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY;
+      if(y < window.innerHeight * 1.2){
+        heroImg.style.transform = "scale(1.12) translateY(" + (y*0.18) + "px)";
+      }
+      ticking = false;
+    });
+  }, {passive:true});
+});
+
+/* ---------- PROCESS TIMELINE ---------- */
+safe(function(){
+  var timeline = document.getElementById("processTimeline");
+  var fill = document.getElementById("processFill");
+  if(!timeline || !fill) return;
+
+  var steps = timeline.querySelectorAll(".process-step");
+  if("IntersectionObserver" in window){
+    var stepIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("visible");
+          stepIo.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.4});
+    steps.forEach(function(s){ stepIo.observe(s); });
+  } else {
+    steps.forEach(function(s){ s.classList.add("visible"); });
+  }
+
+  var ticking = false;
+  function updateFill(){
+    var rect = timeline.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var total = rect.height;
+    var progressed = (vh*0.75) - rect.top;
+    var pct = Math.max(0, Math.min(1, progressed/total));
+    fill.style.height = (pct*100) + "%";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if(!ticking){ requestAnimationFrame(updateFill); ticking = true; }
+  }, {passive:true});
+  updateFill();
+});
+
+/* ---------- HEADER SCROLL STATE + PROGRESS BAR ---------- */
+safe(function(){
+  var header = document.getElementById("siteHeader");
+  var progressline = document.getElementById("progressline");
+  window.addEventListener("scroll", function(){
+    var h = document.documentElement;
+    var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progressline.style.width = scrolled + "%";
+    if(h.scrollTop > 60) header.classList.add("scrolled");
+    else header.classList.remove("scrolled");
+  }, {passive:true});
+});
+
+/* ---------- FAQ ACCORDION ---------- */
+safe(function(){
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q");
+    var a = item.querySelector(".faq-a");
+    q.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(o){
+        o.classList.remove("open");
+        o.querySelector(".faq-a").style.maxHeight = "0px";
+      });
+      if(!isOpen){
+        item.classList.add("open");
+        a.style.maxHeight = a.scrollHeight + "px";
+      }
+    });
+  });
+});
+
+/* ---------- LIGHTBOX ---------- */
+safe(function(){
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  document.querySelectorAll(".case").forEach(function(c){
+    c.addEventListener("click", function(){
+      lightboxImg.src = this.getAttribute("data-full");
+      lightbox.classList.add("active");
+    });
+  });
+  document.getElementById("lightboxClose").addEventListener("click",function(){ lightbox.classList.remove("active"); });
+  lightbox.addEventListener("click",function(e){ if(e.target===this) this.classList.remove("active"); });
+});
+
+/* ---------- IMAGE FALLBACK ---------- */
+safe(function(){
+  document.querySelectorAll("img").forEach(function(img){
+    img.addEventListener("error", function(){
+      this.style.background = "linear-gradient(135deg,#1C1913,#141210)";
+      this.style.minHeight = "220px";
+      this.alt = "Фото DesignLAB (тимчасово недоступне)";
+    }, {once:true});
+  });
+});
+
+/* ---------- SCROLL REVEAL ---------- */
+safe(function(){
+  var revealTargets = document.querySelectorAll("[data-reveal], [data-reveal-scale], .review-card");
+  if(!("IntersectionObserver" in window)){
+    revealTargets.forEach(function(t){ t.classList.add("visible"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry, idx){
+      if(entry.isIntersecting){
+        var delay = entry.target.classList.contains("review-card") ? (idx%3)*100 : 0;
+        setTimeout(function(){ entry.target.classList.add("visible"); }, delay);
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.1});
+  revealTargets.forEach(function(t){ io.observe(t); });
+  // safety net: reveal anything still hidden after 2.5s (e.g. zero-height edge cases)
+  setTimeout(function(){
+    document.querySelectorAll("[data-reveal]:not(.visible), [data-reveal-scale]:not(.visible), .review-card:not(.visible)").forEach(function(t){
+      var rect = t.getBoundingClientRect();
+      if(rect.top < window.innerHeight) t.classList.add("visible");
+    });
+  }, 2500);
+});
+
+/* ---------- CONFIGURATOR QUIZ ---------- */
+safe(function(){
+  var shell = document.getElementById("quizShell");
+  if(!shell) return;
+
+  var areaSlider = document.getElementById("areaSlider");
+  var areaVal = document.getElementById("areaVal");
+  var levelGroup = document.getElementById("levelGroup");
+  var projectGroup = document.getElementById("projectGroup");
+  var timingGroup = document.getElementById("timingGroup");
+  var priceFrom = document.getElementById("priceFrom");
+  var priceTo = document.getElementById("priceTo");
+  var calcBonus = document.getElementById("calcBonus");
+  var progressText = document.getElementById("quizProgressText");
+  var dots = document.querySelectorAll("#quizDots .quiz-dot");
+  var steps = shell.querySelectorAll(".quiz-step");
+  var scanEl = document.getElementById("quizScan");
+  var resultEl = document.getElementById("quizResult");
+  var scanStatus = document.getElementById("scanStatus");
+  var scanPercent = document.getElementById("scanPercent");
+
+  var RATE_FROM = 9800, RATE_TO = 11400;
+  var levelMult = 1.55, projectInc = 0, timingBonus = 2;
+  var TOTAL_STEPS = 4;
+
+  function fmt(n){ return Math.round(n).toLocaleString("uk-UA"); }
+  function bonusForArea(area){
+    var base = area>=110 ? 12 : area>=80 ? 10 : area>=50 ? 8 : 5;
+    return base + timingBonus;
+  }
+
+  function updateAreaLabel(){ areaVal.textContent = areaSlider.value + " м²"; }
+  areaSlider.addEventListener("input", updateAreaLabel);
+  updateAreaLabel();
+
+  function bindToggleGroup(group, onPick){
+    group.querySelectorAll(".calc-toggle").forEach(function(t){
+      t.addEventListener("click", function(){
+        group.querySelectorAll(".calc-toggle").forEach(function(o){ o.classList.remove("active"); });
+        this.classList.add("active");
+        onPick(this);
+      });
+    });
+  }
+  bindToggleGroup(levelGroup, function(el){ levelMult = parseFloat(el.dataset.mult); });
+  bindToggleGroup(projectGroup, function(el){ projectInc = parseInt(el.dataset.inc,10); });
+  bindToggleGroup(timingGroup, function(el){ timingBonus = parseInt(el.dataset.bonus,10); });
+
+  function goToStep(n){
+    steps.forEach(function(s){ s.classList.toggle("active", s.dataset.step === String(n)); });
+    progressText.textContent = "Крок " + n + " з " + TOTAL_STEPS;
+    dots.forEach(function(d, i){
+      d.classList.toggle("active", i === n-1);
+      d.classList.toggle("done", i < n-1);
+    });
+  }
+  shell.querySelectorAll(".quiz-next").forEach(function(btn){
+    btn.addEventListener("click", function(){ goToStep(parseInt(this.dataset.next,10)); });
+  });
+  shell.querySelectorAll(".quiz-back").forEach(function(btn){
+    btn.addEventListener("click", function(){ goToStep(parseInt(this.dataset.back,10)); });
+  });
+
+  function countUp(el, target, duration){
+    var startTime = null;
+    function step(ts){
+      if(!startTime) startTime = ts;
+      var progress = Math.min(1, (ts-startTime)/duration);
+      var eased = 1 - Math.pow(1-progress, 3);
+      el.textContent = fmt(target*eased);
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var scanMessages = ["Аналізуємо площу...", "Підбираємо матеріали...", "Прораховуємо бригаду...", "Формуємо кошторис...", "Готово."];
+
+  document.getElementById("quizCalcBtn").addEventListener("click", function(){
+    steps.forEach(function(s){ s.classList.remove("active"); });
+    document.getElementById("quizProgressRow").style.display = "none";
+    scanEl.classList.add("active");
+
+    var msgIndex = 0;
+    scanStatus.textContent = scanMessages[0];
+    var msgTimer = setInterval(function(){
+      msgIndex++;
+      if(msgIndex < scanMessages.length){
+        scanStatus.style.opacity = 0;
+        setTimeout(function(){ scanStatus.textContent = scanMessages[msgIndex]; scanStatus.style.opacity = 1; }, 200);
+      }
+    }, 480);
+
+    var pctStart = null;
+    var SCAN_DURATION = 2400;
+    function pctStep(ts){
+      if(!pctStart) pctStart = ts;
+      var p = Math.min(1, (ts-pctStart)/SCAN_DURATION);
+      scanPercent.textContent = Math.round(p*100) + "%";
+      if(p < 1) requestAnimationFrame(pctStep);
+    }
+    requestAnimationFrame(pctStep);
+
+    setTimeout(function(){
+      clearInterval(msgTimer);
+      scanEl.classList.remove("active");
+
+      var area = parseInt(areaSlider.value,10);
+      var from = area * RATE_FROM * levelMult;
+      var to = area * RATE_TO * levelMult;
+      if(projectInc){ from *= 0.94; to *= 0.94; }
+      var bonus = bonusForArea(area);
+      calcBonus.textContent = "Ваш бонус: −" + bonus + "% до договору";
+
+      document.getElementById("sumArea").textContent = area + " м²";
+      document.getElementById("sumLevel").textContent = levelGroup.querySelector(".active").textContent.split(" — ")[0];
+      document.getElementById("sumProject").textContent = projectInc ? "Вже є" : "Включено";
+
+      resultEl.classList.add("active");
+      countUp(priceFrom, from, 1100);
+      countUp(priceTo, to, 1100);
+    }, SCAN_DURATION);
+  });
+
+  document.getElementById("quizRestart").addEventListener("click", function(){
+    resultEl.classList.remove("active");
+    document.getElementById("quizProgressRow").style.display = "flex";
+    goToStep(1);
+  });
+
+  /* ---------- LEAD MODAL ---------- */
+  var leadModal = document.getElementById("leadModal");
+  document.getElementById("calcCta").addEventListener("click", function(){
+    document.getElementById("leadTitle").textContent = "₴" + priceFrom.textContent + " – " + priceTo.textContent;
+    document.getElementById("leadDesc").textContent = calcBonus.textContent.replace("Ваш бонус: ","Бонус ") + " зафіксовано на 24 години. Залиште номер — менеджер зателефонує протягом 15 хвилин і підтвердить точні умови.";
+    leadModal.classList.add("active");
+  });
+  document.getElementById("leadClose").addEventListener("click", function(){ leadModal.classList.remove("active"); });
+  leadModal.addEventListener("click", function(e){ if(e.target===this) this.classList.remove("active"); });
+  document.getElementById("leadForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    this.style.display = "none";
+    document.getElementById("leadThanks").style.display = "block";
+  });
+  document.getElementById("leadDone").addEventListener("click", function(){ leadModal.classList.remove("active"); });
+});
+
+/* ---------- MAIN CONTACT FORM ---------- */
+safe(function(){
+  document.getElementById("mainForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    this.style.display = "none";
+    document.getElementById("mainThanks").style.display = "block";
+  });
+});
+
+})();
+</script>
+</body>
+</html>
